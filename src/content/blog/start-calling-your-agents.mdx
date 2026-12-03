@@ -1,0 +1,85 @@
+---
+title: 'Start Calling Your Agents'
+description: 'Why live voice conversations with Cursor and a personal agent feel different from dictation, and where they still fall short.'
+publishDate: 2026-12-03
+tags: ['ai-coding', 'developer-tools', 'workflow', 'voice-input', 'ai-agents']
+draft: true
+---
+
+A little while ago, I wrote a post called [Stop Writing Prompts](https://luca-becker.me/blog/stop-writing-prompts/). The idea was simple: when I dictate a prompt instead of typing it, I tend to give the agent more context. I still think that is true, and I still use dictation.
+
+Then Cursor introduced voice chat, and I thought it was cool.
+
+With dictation, I could already speak to the agent. Voice chat let me get a short response, interrupt, ask a follow-up, and stay in the conversation. I did not have to speak for two or three minutes, submit a transcript, wait for the agent to finish, and then read a wall of text.
+
+That got me thinking about a more general personal assistant: one I could talk to like this outside my IDE, closer to a phone call than a series of dictated messages.
+
+## Dictating Is Not the Same as Having a Conversation
+
+I still recommend dictating prompts. If I already know what I want to say and have a lot of context to provide, dictation works well for me. I can talk through the idea, send it to the agent, and let it work.
+
+But sometimes I do not have the entire idea worked out yet. I want to say something, hear a reaction, and build on it. When the response comes quickly enough, that back-and-forth helps me stay on the topic. When I dictate a long message and then have to wait for a long answer, the rhythm is different.
+
+I am discussing this post with an agent over voice. I can explain what I mean, notice that a suggestion does not quite match my point, and correct it. The conversation helps me work through what I actually want to say.
+
+I also do not always want an agent to read its entire answer to me. Agents can be very generous with detail, including details I did not ask for. I often prefer hearing a shorter version and asking for more. I can instruct an agent to keep text responses short too, but the back-and-forth feels more natural to me in a conversation.
+
+I can speak German, my native language. The voice responds with a little “yes” or “mhm”, and sometimes even a laugh. Those small acknowledgements, together with the ability to interrupt and continue, make it feel more like a conversation with another person.
+
+## Cursor Got Me Started
+
+[Cursor's voice chat](https://cursor.com/changelog/voice-chat) is separate from its dictation feature. Instead of transcribing a prompt into the input field, it lets you have a two-way voice conversation while an agent works. Cursor says the voice chat uses Grok Voice; it is not GPT Live.
+
+I have described Cursor as the Apple product of coding tools before, and this is another case where that comparison makes sense to me. I tried the feature, and it worked without me having to assemble the pieces myself. The experience feels integrated.
+
+Interrupting the voice has also felt more responsive to me in Cursor than in my current Hermes setup. In Cursor, I have not had the same impression of talking to one voice that passes my question on to someone else. Cursor's own description says its voice agent hands coding work to the agent in the chat, but the handoff feels less noticeable to me.
+
+## A Phone Call With My Own Agent
+
+I had [Hermes](https://hermes-agent.nousresearch.com/) running in my cluster before I started using it this way. I had a Matrix integration, but in practice that was still another chat, and I did not find myself using it much.
+
+[Conduit](https://github.com/kaishi00/hermes-conduit-notifier) changed the access point for me. It connects my Hermes setup to an app on my phone, and I can talk to it using GPT Live. I like the design of the app, and having Hermes on my phone makes it much more useful to me. I can reach my own agent outside the ChatGPT app, with the tools and context I have made available to it.
+
+While cooking, ironing, walking, or cycling, I can use the agent without pulling out my phone and typing a message. On a bike, hands-free does not mean distraction-free. Paying attention to the road comes first.
+
+In this setup, GPT Live handles the voice conversation, Hermes can do work in the background, and Conduit connects the two. OpenAI describes [GPT Live](https://openai.com/index/introducing-gpt-live/) as a full-duplex model that can listen while speaking and delegate work to a backend. Its [delegation documentation](https://developers.openai.com/api/docs/guides/live-delegation) also describes using a separate agent or service for that backend work.
+
+Voice conversations with AI did not start with GPT Live. OpenAI's [Realtime API](https://openai.com/index/introducing-the-realtime-api/) already supported speech-to-speech interaction and interruptions in 2024. I like having that kind of conversation as an interface to an agent I have configured for my own use.
+
+## When the Conversation Goes Quiet
+
+I can be in the middle of a good conversation, ask for something that requires Hermes to do work, and then there is silence. When I am at my desk, I can look at a screen. When I am out with AirPods, I cannot necessarily see whether the agent is still working, whether it has finished, or whether I should say something again.
+
+It feels a bit like watching a progress bar stuck at 30 percent: is something still happening, or is it stuck? I like the quick back-and-forth, so the long pauses are frustrating.
+
+For example, while discussing this post on my phone, I asked the assistant to clone the repository, understand it, and run checks. Waiting for that work interrupted the conversation. I would like longer tasks to run in the background so I can keep talking, though I have not yet verified that this will solve the problem.
+
+I do not know which component is responsible for each pause. I have not measured the whole path from my question to the spoken answer, and an agent finishing a job does not necessarily mean I have heard the result.
+
+Separately, I have run into a problem when a task in Hermes is waiting for my approval. When I try to send another message by voice, the interface tells me it could not be sent to Hermes, but it does not tell me that an approval is needed. I would like it to surface pending approvals so I know what it needs from me.
+
+Then there is the feeling that the voice is a middleman. I have added instructions asking it to speak as one assistant rather than refer to Hermes as another person. That helped, but even during the conversation behind this post the split showed up again. I would prefer to talk to one assistant, not feel like I am speaking to someone whose job is to relay my message.
+
+Interruptions are another rough edge. I can interrupt, but in my experience the voice sometimes keeps talking longer than I expect. Cursor has felt quicker here. Getting GPT Live working alongside my LiteLLM setup was also more annoying than I would have liked. I do not know exactly what caused the friction, but it was not as easy as trying voice chat in Cursor.
+
+I am still excited about being able to talk to my agent this way. I would like the setup to feel more polished, especially during those long pauses.
+
+## A Personal Assistant Needs Context
+
+A coding agent has a repository it can inspect. A personal assistant needs context that often does not live in code: recipes, ideas for blog posts, smart-home projects, and other things I may want to come back to later.
+
+For my setup, I am using Outline as a personal knowledge base and have made it available to Hermes through an MCP server. I can look things up there myself, and the agent can search for or save information when appropriate. That gives us something to refer back to instead of explaining everything from scratch in every conversation.
+
+Whatever tool you use, having a place for information that matters to you, and a deliberate way for your agent to access it, can make a personal assistant much more useful. The agent does not automatically know or remember everything, so it is still worth checking what it retrieved or saved.
+
+It also raises a privacy question that is easy to gloss over when the interaction feels this convenient. In my GPT Live setup, the voice conversation uses OpenAI's service. Depending on the models and integrations you configure, conversation content and information retrieved by the agent may also be sent to OpenAI or another provider. Self-hosting the agent or the knowledge base does not automatically make the whole interaction local. I need to be comfortable with what I put there, who can access it, and where it may be processed.
+
+## Useful Does Not Mean Appropriate Everywhere
+
+I still would not talk to an agent all day in an office full of colleagues. I do not particularly want to narrate my work to the room, and some of the things I might discuss are not appropriate for everyone nearby to hear. For a quick, precise change, typing can be simpler too.
+
+While discussing this post, I realized I now want to see the whole text and read it myself, rather than hear isolated sentences. Voice helps me work through the ideas, but seeing the writing makes it easier for me to understand and judge the result. Just like with dictation, the right tool depends on the job: sometimes that is a conversation, and sometimes it is reading or typing.
+
+There is also a cost to a long voice session. At the time of writing, OpenAI lists [GPT-Live-1.1](https://developers.openai.com/api/docs/models/gpt-live-1.1) at $0.05 per active minute through the API. A lower standby rate applies under specific WebRTC conditions, and the backend model and tools are billed separately. That is a list price, not a measurement of what my own calls have cost.
+
+Dictation helped me get more context into a prompt. A conversation lets me develop an idea as I go, without always having to stop, send, wait, and read the result. I find that genuinely useful, even if the long pauses still get in the way.
